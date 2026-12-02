@@ -1,0 +1,6 @@
+@extends('layouts.public')
+@section('title','Berita & Pengumuman')
+@section('content')
+<section class="bg-[#173E2C] px-5 py-16 text-white"><div class="mx-auto max-w-7xl"><p class="text-sm font-semibold text-[#E5B84B]">INFORMASI DESA</p><h1 class="mt-3 text-4xl font-bold">Berita & Pengumuman</h1></div></section>
+<section class="mx-auto max-w-7xl px-5 py-14 lg:px-8"><div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">@forelse($news as $item)<article class="overflow-hidden rounded-2xl border border-[#E5EBE6] bg-white">@if($item->thumbnail)<img src="{{ asset('storage/'.$item->thumbnail) }}" alt="{{ $item->title }}" class="h-44 w-full object-cover">@else<div class="h-44 bg-[#DDE8DF]"></div>@endif<div class="p-5"><p class="text-xs font-semibold text-[#4CAF70]">{{ $item->category->name ?? 'Berita' }} &middot; {{ optional($item->published_at)->format('d M Y') }}</p><h2 class="mt-2 font-bold">{{ $item->title }}</h2><p class="mt-2 text-sm leading-6 text-[#718078]">{{ $item->excerpt }}</p><a href="{{ route('public.news.show',$item) }}" class="mt-4 inline-block text-sm font-bold text-[#1B5E3B]">Baca selengkapnya</a></div></article>@empty<div class="col-span-full rounded-xl border border-dashed p-10 text-center text-[#718078]">Belum ada berita yang dipublikasikan.</div>@endforelse</div><div class="mt-8">{{ $news->links() }}</div></section>
+@endsection

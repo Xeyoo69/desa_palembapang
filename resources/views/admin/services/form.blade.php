@@ -1,0 +1,7 @@
+@extends('layouts.admin') @section('title',$item?'Edit Layanan':'Tambah Layanan') @section('breadcrumb','Layanan') @section('content')
+<form method="POST" action="{{ $item?route('admin.services.update',$item):route('admin.services.store') }}" class="space-y-4 rounded-2xl border border-[#E5EBE6] bg-white p-6">@csrf @if($item)@method('PUT')@endif
+<label class="block text-sm font-semibold">Nama Layanan<input name="name" value="{{ old('name',$item->name ?? '') }}" required class="mt-2 w-full rounded-xl border border-[#E5EBE6] px-4 py-3"></label>
+<label class="block text-sm font-semibold">Deskripsi<textarea name="description" rows="4" class="mt-2 w-full rounded-xl border border-[#E5EBE6] px-4 py-3">{{ old('description',$item->description ?? '') }}</textarea></label>
+<label class="block text-sm font-semibold">Persyaratan<textarea name="requirements" rows="5" class="mt-2 w-full rounded-xl border border-[#E5EBE6] px-4 py-3">{{ old('requirements',$item->requirements ?? '') }}</textarea></label>
+<label class="block text-sm font-semibold">Status<select name="is_active" class="mt-2 w-full rounded-xl border border-[#E5EBE6] px-4 py-3"><option value="1" @selected(old('is_active',$item->is_active ?? 1)==1)>Aktif</option><option value="0" @selected(old('is_active',$item->is_active ?? 1)==0)>Nonaktif</option></select></label>
+<button class="rounded-xl bg-[#1B5E3B] px-5 py-3 font-bold text-white">Simpan Layanan</button></form>@endsection

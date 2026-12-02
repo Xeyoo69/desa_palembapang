@@ -1,0 +1,7 @@
+@php($resident=$resident ?? null)
+@foreach([['nik','NIK','text'],['family_card_number','Nomor KK','text'],['full_name','Nama Lengkap','text'],['birth_place','Tempat Lahir','text'],['birth_date','Tanggal Lahir','date'],['rt','RT','text'],['rw','RW','text'],['religion','Agama','text'],['education','Pendidikan','text'],['occupation','Pekerjaan','text'],['marital_status','Status Perkawinan','text']] as [$name,$label,$type])
+<label class="text-sm font-semibold">{{ $label }}<input type="{{ $type }}" name="{{ $name }}" value="{{ old($name,$resident->$name ?? '') }}" class="mt-2 w-full rounded-xl border border-[#E5EBE6] px-4 py-3"></label>
+@endforeach
+<label class="text-sm font-semibold">Jenis Kelamin<select name="gender" class="mt-2 w-full rounded-xl border border-[#E5EBE6] px-4 py-3"><option value="male" @selected(old('gender',$resident->gender ?? '')==='male')>Laki-laki</option><option value="female" @selected(old('gender',$resident->gender ?? '')==='female')>Perempuan</option></select></label>
+<label class="text-sm font-semibold">Status Kependudukan<input name="status" value="{{ old('status',$resident->status ?? 'active') }}" class="mt-2 w-full rounded-xl border border-[#E5EBE6] px-4 py-3"></label>
+<label class="text-sm font-semibold md:col-span-2">Alamat<textarea name="address" rows="3" class="mt-2 w-full rounded-xl border border-[#E5EBE6] px-4 py-3">{{ old('address',$resident->address ?? '') }}</textarea></label>

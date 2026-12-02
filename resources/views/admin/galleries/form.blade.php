@@ -1,0 +1,8 @@
+@extends('layouts.admin') @section('title',$item?'Edit Foto':'Tambah Foto') @section('breadcrumb','Galeri') @section('content')
+<form method="POST" enctype="multipart/form-data" action="{{ $item?route('admin.galleries.update',$item):route('admin.galleries.store') }}" class="space-y-4 rounded-2xl border border-[#E5EBE6] bg-white p-6">@csrf @if($item)@method('PUT')@endif
+<label class="block text-sm font-semibold">Judul Foto<input name="title" value="{{ old('title',$item->title ?? '') }}" required class="mt-2 w-full rounded-xl border border-[#E5EBE6] px-4 py-3"></label>
+<label class="block text-sm font-semibold">Kategori<input name="category" value="{{ old('category',$item->category ?? '') }}" class="mt-2 w-full rounded-xl border border-[#E5EBE6] px-4 py-3"></label>
+<label class="block text-sm font-semibold">Deskripsi<textarea name="description" rows="4" class="mt-2 w-full rounded-xl border border-[#E5EBE6] px-4 py-3">{{ old('description',$item->description ?? '') }}</textarea></label>
+<label class="block text-sm font-semibold">Status<select name="is_published" class="mt-2 w-full rounded-xl border border-[#E5EBE6] px-4 py-3"><option value="1">Dipublikasikan</option><option value="0" @selected(!$item?false:!$item->is_published)>Tidak dipublikasikan</option></select></label>
+<label class="block text-sm font-semibold">Foto<input type="file" name="image" accept="image/png,image/jpeg,image/webp" class="mt-2 w-full"></label>@if($item?->image)<img src="{{ asset('storage/'.$item->image) }}" alt="{{ $item->title }}" class="mt-3 h-48 w-full rounded-xl object-cover">@endif
+<button class="rounded-xl bg-[#1B5E3B] px-5 py-3 font-bold text-white">Simpan Foto</button></form>@endsection

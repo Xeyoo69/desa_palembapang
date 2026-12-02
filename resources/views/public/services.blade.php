@@ -1,0 +1,6 @@
+@extends('layouts.public')
+@section('title','Layanan Publik')
+@section('content')
+<section class="bg-[#173E2C] px-5 py-16 text-white"><div class="mx-auto max-w-7xl"><p class="text-sm font-semibold text-[#E5B84B]">PELAYANAN DESA</p><h1 class="mt-3 text-4xl font-bold">Layanan Publik</h1></div></section>
+<section class="mx-auto max-w-7xl px-5 py-14 lg:px-8"><p class="mb-6 rounded-xl border border-[#E5B84B]/40 bg-[#E5B84B]/10 p-4 text-sm text-[#718078]">Informasi persyaratan dapat berubah. Pengajuan online belum diklaim tersedia apabila modul pengajuan belum diaktifkan.</p><div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">@forelse($services as $service)<article class="rounded-2xl border border-[#E5EBE6] bg-white p-6"><h2 class="font-bold">{{ $service->name }}</h2><p class="mt-3 text-sm leading-7 text-[#718078]">{{ $service->description }}</p><div class="mt-5 border-t border-[#E5EBE6] pt-5"><p class="text-xs font-bold text-[#1B5E3B]">Persyaratan</p><p class="mt-2 text-sm leading-6 text-[#718078]">{{ $service->requirements ?? 'Belum tersedia' }}</p></div></article>@empty<div class="col-span-full rounded-xl border border-dashed p-10 text-center text-[#718078]">Belum ada layanan aktif.</div>@endforelse</div></section>
+@endsection

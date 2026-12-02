@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.nav-link {
+    position: relative;
+    border-radius: 0.75rem;
+    padding: 0.625rem 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #718078;
+    transition: color 160ms var(--ease-out);
+}
+
+.nav-link:hover,
+.nav-link[aria-current="page"] {
+    color: #1b5e3b;
+}
+
+.nav-link[aria-current="page"]::after {
+    position: absolute;
+    right: 0.25rem;
+    bottom: 0.25rem;
+    left: 0.25rem;
+    height: 2px;
+    border-radius: 999px;
+    background: #e5b84b;
+    content: "";
+}
+
+.ui-button {
+    transition:
+        transform 160ms var(--ease-out),
+        background-color 160ms var(--ease-out),
+        border-color 160ms var(--ease-out),
+        box-shadow 160ms var(--ease-out);
+}
+
+.ui-button:active {
+    transform: scale(0.97);
+}
+
+.ui-card {
+    transition:
+        transform 180ms var(--ease-out),
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .ui-card:hover {
+        transform: translateY(-4px);
+        border-color: #cddbd1;
+        box-shadow: 0 16px 40px rgba(38, 53, 45, 0.08);
+    }
+
+    .nav-link:hover {
+        transform: translateY(-1px);
+    }
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+    text-wrap: balance;
+}
+
+.body-copy {
+    max-width: 65ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .ui-card:hover,
+    .nav-link:hover,
+    .ui-button:active {
+        transform: none;
+    }
+}
+
